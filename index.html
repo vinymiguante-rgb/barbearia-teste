@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Barbearia (modelo)</title>
+<meta name="claude:search" content="Site modelo de barbearia, preto e jovem, com fotos. O cliente vê cortes e valores, escolhe serviço, dia e horário, vê quais barbeiros estão livres e confirma. Tem painel do barbeiro com próximos clientes, atrasados, bloqueio de horários, caixa, dados por serviço, clientes com cartão fidelidade, mensagem pronta de WhatsApp e modo TV.">
+<meta name="description" content="Agendamento online, painel na TV, caixa do dia e cartão fidelidade para barbearias. Teste o modelo.">
+<meta property="og:title" content="Site com agendamento para barbearia"><meta property="og:description" content="Cliente marca sozinho. Você acompanha a agenda, o caixa e a fidelidade. Teste o modelo.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vinymiguante-rgb.github.io/barbearia-teste/"><meta property="og:image" content="https://vinymiguante-rgb.github.io/barbearia-teste/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{--bg:#000;--pan:#0e0e0f;--pan2:#19191b;--line:#2e2e32;--cream:#fff;--mut:#a9a9b0;--red:#ff5a1f;--blue:#26262a;--ok:#35c46a;--dis:Archivo,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--cream);font:400 16.5px/1.5 Archivo,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--dis);font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(1.9rem,7vw,3rem)}h3{font-size:1.25rem}
+button,input{font:inherit;color:inherit}button{padding:0;cursor:pointer;background:none;border:0;text-align:left}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto;padding:0 20px}.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--red);color:#000;border-radius:99px;font-weight:700;text-decoration:none;text-align:center}
+.btn:hover{background:#fff}.btn.o{background:none;border:2px solid var(--cream);color:var(--cream)}.btn.o:hover{background:var(--cream);color:var(--bg)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="site">
+<style>
+.demo{display:block;padding:11px 16px;background:var(--pan2);text-align:center;font-size:.92rem;text-decoration:none}.demo b{text-decoration:underline}
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.logo{font:900 1.15rem/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;white-space:nowrap}
+.top .btn{min-height:44px;padding:6px 18px}.top button.my{min-height:44px;padding:0 8px;color:var(--mut);font-weight:600;white-space:nowrap}@media(max-width:430px){.top .in{padding:0 14px;gap:6px}.top .logo{font-size:.92rem}.top .btn{padding:6px 13px}.top button.my{padding:0 5px;font-size:.92rem}}
+.hero{position:relative;min-height:min(82vh,720px);display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;object-position:22% 30%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003 20%,#000b 62%,#000)}
+.hero .in{position:relative;z-index:1;width:100%;margin:0 auto;padding-bottom:44px}
+.hero h1{font-size:clamp(2.7rem,12.5vw,6.4rem);line-height:.95;font-weight:900}
+.hero p{max-width:30em;margin:16px 0 22px;font-size:1.1rem}.acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<a class="demo" href="#painel">Modelo de demonstração. <b>Entrar como dono</b></a>
+<header class="top"><div class="in"><span class="logo" data-nome></span><div style="display:flex;align-items:center;gap:6px"><button class="my" id="meus">Minha conta</button><a class="btn" href="#agendar">Agendar</a></div></div></header>
+<section class="hero"><img src="hero2.jpg" alt="Barbeiro cortando o cabelo de um cliente em frente a um painel de grafite"><div class="in"><h1>Seu corte, na sua hora.</h1><p>Escolha o dia e o horário e veja na hora qual barbeiro está livre.</p><div class="acts"><a class="btn" href="#agendar">Agendar horário</a><a class="btn o" href="#cortes">Ver cortes e valores</a></div></div></section>
+
+<style>
+.sec{padding:64px 0}.sec h2+p{margin:10px 0 26px}
+.cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:760px){.cuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.cuts .cut:first-child{grid-column:span 2;grid-row:span 2}.cuts .cut:nth-last-child(-n+2){grid-column:span 2;aspect-ratio:8/5}}
+.cut{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:var(--pan)}.cut:first-child{aspect-ratio:auto;min-height:100%}@media(max-width:759px){.cut:first-child{grid-column:span 2;aspect-ratio:1/1}.cut:first-child img{object-position:50% 30%}}
+.cut img{transition:transform .4s}.cut:hover img{transform:scale(1.04)}
+.cut div{position:absolute;inset:auto 0 0;padding:44px 12px 12px;background:linear-gradient(transparent,#000e)}
+.cut b{display:block;font:800 1.02rem/1.15 var(--dis);font-stretch:115%;text-transform:none}.cut:first-child b{font-size:1.7rem}.cut i{font-style:normal;font-weight:600;color:#ff8a5c}
+.board{margin-top:20px;border-radius:20px;padding:26px 20px;background:var(--pan)}
+.board h3{font-size:1.4rem;margin-bottom:12px}.board button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:48px;padding:8px 0;font-size:1.08rem}.board button:hover{color:#ff8a5c}
+.board span{flex:1;border-bottom:1px solid var(--line)}.board b{font:700 1.05rem/1 var(--dis);white-space:nowrap}@media(min-width:760px){#lista{columns:2;column-gap:48px}#lista button{break-inside:avoid}.board{padding:34px 36px}}
+</style>
+<section class="sec" id="cortes"><div class="in"><h2>Cortes</h2><p class="mut">Toque na foto para ver o corte de perto.</p><div class="cuts" id="cuts"></div>
+<div class="board"><h3>Tabela de valores</h3><div id="lista"></div></div><p class="mut" style="margin-top:20px;font-size:.92rem">Modelo de demonstração: nomes, valores e fotos são ilustrativos.</p></div></section>
+
+<style>
+#agendar{background:var(--pan);border-block:1px solid var(--line)}.wiz{max-width:640px}
+.res{display:grid;gap:6px;margin-bottom:22px}.res button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 14px;background:var(--bg);border-left:4px solid var(--ok);border-radius:12px}.res small{color:var(--mut);white-space:nowrap;font-size:.92rem;text-decoration:underline}
+.stp{margin-bottom:14px}.opt{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px;min-height:60px;background:var(--pan2);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}.opt:hover{border-color:var(--cream)}
+.opt img{width:72px;height:72px;border-radius:50%;flex:none}.opt span{flex:1;min-width:0}.opt b{display:block;font-size:1.1rem}.opt em{font-style:normal;font-weight:700;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.cal span{font-size:.85rem;color:var(--mut);padding:4px 0}
+.dia{width:100%;min-width:0;height:50px;padding:0;text-align:center;border-radius:14px;font-weight:700;background:var(--cream);color:#000}.dia:hover:not(:disabled){background:var(--red)}
+.dia.chk{background:none!important;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut);font-weight:500}.dia:disabled{background:none;color:#77777f;font-weight:400;cursor:default}.dia.folga{text-decoration:line-through}.dia.hoje{box-shadow:0 0 0 2px var(--red)}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mes button{width:48px;height:48px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:1.4rem}.mes button:disabled{opacity:.3;cursor:default}.mes b{font:700 1.05rem var(--dis);text-transform:none}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin:8px 0 18px}.hrs button{min-height:48px;text-align:center;border-radius:14px;font-weight:700;background:var(--cream);color:#000}.hrs button:hover{background:var(--red)}.hrs button.oc{background:var(--pan2);color:var(--mut);font-weight:500;line-height:1.1;padding:5px 0}.hrs button.oc small{display:block;font-size:.78rem}.hrs button.oc.sel{box-shadow:0 0 0 2px var(--red)}
+.sug{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px;margin-bottom:18px}.sug .hrs{margin-bottom:0}.opt.no{display:block;background:none}.opt.no:hover{border-color:var(--line)}.opt.no>div:first-child{display:flex;align-items:center;gap:14px}.opt.no img{filter:grayscale(1);opacity:.5}.opt.no .hrs{margin-bottom:4px}
+label{display:block;font-weight:600;margin-bottom:14px}input{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 14px;background:var(--bg);border:1px solid #5c5c64;border-radius:14px;font-size:17px;font-weight:400}
+.err{color:#ff8a5c;font-weight:600;min-height:1.5em}.done{border:2px solid var(--ok);border-radius:14px;padding:22px;background:var(--bg)}.done p{margin:10px 0 18px}
+</style>
+<section class="sec" id="agendar"><div class="in wiz"><h2>Agendar</h2><p class="mut">Primeiro o horário, depois quem está livre nele.</p><div class="res" id="res"></div><div id="passo" tabindex="-1" style="outline:0"></div></div></section>
+
+<style>
+.fid{display:grid;gap:24px}@media(min-width:760px){.fid{grid-template-columns:1fr 1.1fr;align-items:center;gap:48px}}.fid p{margin:10px 0 20px}
+.cartao{background:var(--red);color:#000;border-radius:20px;padding:20px}.cartao>b{display:block;font-weight:800;font-stretch:120%;font-size:1.1rem;margin-bottom:14px}.selos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.selos i{aspect-ratio:1;border:2px solid #000;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.05rem}.selos i.on{background:#000;color:#fff}.cartao p{margin:14px 0 0!important;font-weight:600}
+</style>
+<section class="sec" id="fidelidade"><div class="in fid"><div><h2>Cartão fidelidade</h2><p class="mut" id="fidt"></p><button class="btn" data-conta>Ver meu cartão</button></div><div id="fidc"></div></div></section>
+<style>.casa{display:grid;gap:26px}.casa img{border-radius:14px;aspect-ratio:5/4;height:auto}.casa dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin-top:18px}.casa dt{color:var(--mut)}@media(min-width:760px){.casa{grid-template-columns:1.1fr 1fr;align-items:center;gap:48px}}
+footer{padding:26px 0 34px;border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}</style>
+<section class="sec"><div class="in casa"><img src="casa2.jpg" loading="lazy" alt="Barbeiros atendendo clientes em frente a um painel de grafite"><div><h2>A casa</h2><dl><dt>Terça a sexta</dt><dd>9h às 19h</dd><dt>Sábado</dt><dd>9h às 17h</dd><dt>Domingo e segunda</dt><dd>Fechado</dd><dt>Endereço</dt><dd>Rua Exemplo, 123, Centro</dd></dl></div></div></section>
+<footer><div class="in"><span class="mut">Site modelo</span><a href="#painel">Área do barbeiro</a></div></footer>
+</div>
+
+<style>
+dialog{margin:auto;width:min(460px,calc(100% - 28px));max-height:92vh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--pan);color:var(--cream)}dialog::backdrop{background:#000c}
+dialog .ft{width:100%;height:min(48vh,460px)}dialog .cx{padding:18px 20px 20px}dialog .cx p{margin:8px 0 16px}
+</style>
+<dialog id="dlg"></dialog>
+
+<style>
+#adm{padding:20px 0 50px;min-height:100vh}.ab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.rel{font:900 2.1rem/1 var(--dis);font-variant-numeric:tabular-nums}
+.tls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tls button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:14px;font-weight:600}.tls button[aria-pressed=true]{background:var(--cream);color:var(--bg)}
+.abas{display:flex;gap:4px;overflow-x:auto;margin-bottom:18px;border-bottom:1px solid var(--line)}.abas button{min-height:48px;padding:0 14px;color:var(--mut);font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}.abas{justify-content:space-between}@media(max-width:430px){.abas button{padding:0 6px!important;font-size:.92rem}}@media(min-width:760px){.abas{justify-content:flex-start}}.abas button[aria-pressed=true]{color:var(--cream);border-color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:18px}.nums b{white-space:nowrap}.nums div{background:var(--pan);border-radius:14px;padding:14px}.nums b{display:block;font:800 1.45rem/1.2 var(--dis);font-variant-numeric:tabular-nums}.nums span{color:var(--mut);font-size:.92rem}
+.cx2{display:grid;gap:14px}@media(min-width:860px){.cx2{grid-template-columns:1fr 1fr;align-items:start}}.bx{background:var(--pan);border-radius:20px;padding:18px}.bx h3{margin-bottom:14px}.bar{margin-bottom:13px}.bar div{display:flex;justify-content:space-between;gap:10px}.bar u{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--red);margin-top:5px;min-width:3px}
+.mov{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line)}.mov button{min-height:44px;padding:0 6px;text-decoration:underline;color:var(--mut)}
+.cli{background:var(--pan);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.cli.pr{box-shadow:inset 0 0 0 2px var(--red)}.cli .tls{margin:0}.pz{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:8px;font-weight:500}.pz input{margin:0;min-height:46px}
+.sim{background:var(--blue);color:#fff;padding:8px 14px;border-radius:14px;margin-bottom:16px;font-weight:500}
+.prox{background:var(--cream);color:#000;border-radius:20px;padding:20px;margin-bottom:18px}.prox .q{font:900 clamp(2rem,8vw,3.8rem)/1 var(--dis);font-stretch:120%;text-transform:none;margin:4px 0 8px}.prox .btn{margin-top:14px}
+.lin{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 12px;padding:14px;border-radius:14px;background:var(--pan);border-left:5px solid var(--line);margin-bottom:8px}
+.lin.at{border-color:var(--red);background:#2b1006}.lin.ch{border-color:var(--ok)}.lin.bl{border-color:#77777f;border-left-style:dashed}.tls .ocp{background:var(--red);color:#000;border-color:var(--red)}select{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 14px;background:var(--bg);color:inherit;border:1px solid #5c5c64;border-radius:14px;font:inherit;font-weight:400}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lin.fim{opacity:.62}.lin .h{font:800 1.3rem/1.25 var(--dis);font-variant-numeric:tabular-nums}.lin .s{font-weight:700}.lin.at .s{color:#ffb3a5}.lin.ch .s{color:#a6d6a1}
+.lin .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lin .ac>*{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border:1px solid #5c5c64;border-radius:14px;font-weight:600;text-decoration:none}.lin .ac .z{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.tv .notv{display:none!important}.tv .in{max-width:1500px}.tv .rel{font-size:clamp(3rem,7vw,6rem)}.tv .lin{font-size:1.35rem;grid-template-columns:130px 1fr}.tv .lin .h{font-size:2rem}.tv .prox{font-size:1.5rem}@media(min-width:900px){.tv .duo{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}.tv .prox .q{font-size:4.8rem}.tv .prox{padding:34px}}
+</style>
+<main id="adm" hidden></main>
+
+<script>
+/* ===== DADOS DA BARBEARIA: troque aqui para cada cliente ===== */
+const NOME='Barbearia Modelo', PIN='1234';
+const SERV=[
+ {id:'degrade',n:'Degradê',p:45,d:60,f:'degrade',t:'Laterais em degradê na máquina e topo na tesoura.'},
+ {id:'navalhado',n:'Navalhado com risco',p:50,d:60,f:'navalhado',t:'Lateral baixa, risco e contorno feitos na navalha.'},
+ {id:'social',n:'Social',p:40,d:30,f:'social',t:'Lateral baixa e topo penteado para o lado. Serve para o trabalho e para a festa.'},
+ {id:'cacheado',n:'Cacheado',p:55,d:60,f:'cacheado',t:'Volume e definição no topo, laterais baixas.'},
+ {id:'old',n:'Old school',p:50,d:60,f:'slick',t:'Clássico penteado para trás, com pomada.'},
+ {id:'barba',n:'Barba na tesoura',p:35,d:30,f:'barba',t:'Alinhamento, volume e contorno.'},
+ {id:'terapia',n:'Barboterapia',p:50,d:30,f:'terapia',t:'Toalha quente, navalha e hidratação.'},
+ {id:'plat',n:'Platinado',p:120,d:90},{id:'combo',n:'Corte + barba',p:75,d:90},{id:'inf',n:'Corte infantil',p:35,d:30},{id:'sob',n:'Sobrancelha',p:15,d:30}];
+const BARB=[ // folga: 0=domingo ... 6=sábado
+ {id:'rafa',n:'Rafa',e:'Degradê e navalhado',folga:[0,1,3],f:'b1'},
+ {id:'caio',n:'Caio',e:'Old school e barba',folga:[0,1,5],f:'b2'},
+ {id:'leo',n:'Léo',e:'Social e cacheado',folga:[0,1],f:'b3'}];
+const ABRE=540, FECHA=d=>d===6?1020:1140;
+
+/* ===== util ===== */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),z=n=>String(n).padStart(2,'0');
+const hm=m=>z(m/60|0)+':'+z(m%60),key=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),dt=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)};
+const ext=k=>dt(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),real=x=>(x<0?'-':'')+'R$ '+Math.abs(x).toLocaleString('pt-BR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}),sv=i=>SERV.find(s=>s.id===i),br=i=>BARB.find(b=>b.id===i);
+const falta=m=>m<60?m+' min':(m/60|0)+'h'+(m%60?z(m%60):'');
+SERV.forEach(x=>x.p0=x.p);const EXS=['degrade','barba','social','plat','cacheado','terapia','degrade'].map(sv);
+let mem={ag:[],st:{}};try{mem=JSON.parse(localStorage.getItem('barb2'))||mem}catch(e){}
+mem={ag:[],st:{},cl:{},gr:{},cx:[],pr:{},eu:null,...mem,cfg:{on:true,meta:10,pre:'1 corte grátis',...mem.cfg}};SERV.forEach(x=>{if(mem.pr[x.id]!=null)x.p=mem.pr[x.id]});
+const salva=()=>{try{localStorage.setItem('barb2',JSON.stringify(mem))}catch(e){}};
+/* agenda de exemplo: mesma ocupação no calendário e no painel */
+const GENTE=['Marcos','Thiago','André','João Pedro','Vitor','Gabriel','Renan','Douglas','Igor','Felipe','Samuel','Wesley'];
+const GX=i=>({nome:GENTE[i],fone:'719000000'+z(i+1)});
+function exemplo(k){const d=dt(k),w=d.getDay(),o=[];BARB.forEach((b,i)=>{if(b.folga.includes(w))return;let s=d.getDate()*7+d.getMonth()*5+i*3;
+ for(let m=ABRE+(s%2)*30;m<FECHA(w)-30;){const v=EXS[s%7];if((s%3||m===840)&&m+v.d<=FECHA(w)){o.push({id:'x'+k+b.id+m,ex:1,k,b:b.id,m,s:v.id,p:v.p0,...GX((i*4+d.getDate()+o.length*5)%12)});m+=v.d}else m+=60;s+=[4,5,8][i%3]}});return o}
+const du=a=>a.d||sv(a.s).d;
+const agenda=k=>[...exemplo(k),...mem.ag.filter(a=>a.k===k)].filter(a=>mem.st[a.id]!=='cancelado').sort((a,b)=>a.m-b.m);
+function livres(b,k,dur){const w=dt(k).getDay();if(br(b).folga.includes(w))return[];const g=agenda(k).filter(a=>a.b===b),n=new Date(),min=k===key(n)?n.getHours()*60+n.getMinutes()+15:0,o=[];
+ for(let m=ABRE;m+dur<=FECHA(w);m+=30)if(m>=min&&!g.some(a=>m<a.m+du(a)&&a.m<m+dur))o.push(m);return o}
+
+/* ===== site ===== */
+document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=NOME);
+/* fidelidade: 1 selo por atendimento concluído e pago */
+const selosEx=[9,4,7,2,10,1,6,3,8,5,0,2];
+function clientes(){const c={};GENTE.forEach((n,i)=>{const g=GX(i);c[g.fone]={...g,ex:1,t:selosEx[i]}});
+ const add=(f,n)=>c[f]=c[f]||{fone:f,nome:n,t:0};if(mem.eu)add(mem.eu.fone,mem.eu.nome);mem.ag.forEach(a=>{if(a.fone){add(a.fone,a.nome);if(mem.st[a.id]==='fim'&&!mem.gr[a.id])c[a.fone].t++}});
+ for(const id in mem.st)if(id[0]==='x'&&mem.st[id]==='fim'&&!mem.gr[id]){const a=exemplo(id.slice(1,11)).find(x=>x.id===id);if(a)c[a.fone].t++}
+ for(const f in mem.cl){const m=mem.cl[f];if(m.del){delete c[f];continue}const x=add(f,m.nome);if(m.nome)x.nome=m.nome;x.t=Math.max(0,x.t+(m.adj||0))}return c}
+const mexe=(f,o)=>{mem.cl[f]={adj:0,...mem.cl[f],...o};delete mem.cl[f].del};
+function cartao(t,nome){const M=mem.cfg.meta,q=Math.min(t,M);return`<div class="cartao"><b>${esc(nome||NOME)}</b><div class="selos" role="img" aria-label="${q} de ${M} selos">${Array.from({length:M},(_,i)=>`<i class="${i<q?'on':''}">${i<q?'✓':i+1}</i>`).join('')}</div><p>${t>=M?'Prêmio liberado: '+esc(mem.cfg.pre):`${q} de ${M}. Falta${M-q>1?'m':''} ${M-q} para ganhar ${esc(mem.cfg.pre)}.`}</p></div>`}
+function vitrine(){$('fidelidade').hidden=!mem.cfg.on;$('fidt').textContent=`A cada ${mem.cfg.meta} atendimentos você ganha ${mem.cfg.pre}. O selo entra sozinho, pelo seu WhatsApp.`;const e=mem.eu&&clientes()[mem.eu.fone];$('fidc').innerHTML=cartao(e?e.t:7,e?e.nome:'Exemplo de cartão');
+$('cuts').innerHTML=SERV.filter(s=>s.f).map(s=>`<button class="cut" data-ver="${s.id}"><img src="${s.f}.jpg" alt="${s.n}" loading="lazy"><div><b>${s.n}</b><i>${real(s.p)}</i></div></button>`).join('');
+$('lista').innerHTML=SERV.map(s=>`<button data-serv="${s.id}">${s.n}<span></span><b>${real(s.p)}</b></button>`).join('')}
+vitrine();
+const quem=(k,m,d)=>BARB.filter(b=>livres(b.id,k,d).includes(m));
+function horas(k,d){const L=BARB.map(b=>livres(b.id,k,d)),n=new Date(),min=k===key(n)?n.getHours()*60+n.getMinutes()+15:0,o=[];for(let m=ABRE;m+d<=FECHA(dt(k).getDay());m+=30)if(m>=min)o.push({m,l:L.some(x=>x.includes(m))});return o}
+const fechado=k=>BARB.every(b=>b.folga.includes(dt(k).getDay()));
+function sugere(k,m,d){const l=horas(k,d).filter(h=>h.l).sort((a,b)=>Math.abs(a.m-m)-Math.abs(b.m-m)).slice(0,4).sort((a,b)=>a.m-b.m);if(l.length)return{k,l};
+ for(let i=1;i<30;i++){const x=dt(k);x.setDate(x.getDate()+i);const q=key(x);if(fechado(q))continue;const y=horas(q,d).filter(h=>h.l).slice(0,4);if(y.length)return{k:q,l:y}}return{k,l:[]}}
+let cheio=null;
+let E={s:null,b:null,k:null,m:null,ok:null},hoje=new Date(),mes=[hoje.getFullYear(),hoje.getMonth()],rasc=mem.eu?{...mem.eu}:{nome:'',fone:''};
+function passo(foco){
+ const r=[];if(!E.ok){if(E.s)r.push(['s',sv(E.s).n+', '+real(sv(E.s).p)]);if(E.k)r.push(['k',ext(E.k)]);if(E.m!=null)r.push(['m','Às '+hm(E.m)]);if(E.b)r.push(['b','Com '+br(E.b).n])}
+ $('res').innerHTML=r.map(([c,t])=>`<button data-volta="${c}"><span>${t}</span><small>Trocar</small></button>`).join('');
+ let h='';
+ if(E.ok){const a=E.ok;h=`<div class="done"><h3>Horário marcado</h3><p><b>${sv(a.s).n}</b> com ${br(a.b).n}<br>${ext(a.k)}, às ${hm(a.m)}</p><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Meu horário na ${NOME}: ${sv(a.s).n} com ${br(a.b).n}, ${ext(a.k)}, às ${hm(a.m)}.`)}">Mandar no WhatsApp</a><button class="btn o" data-novo>Marcar outro</button></div></div>`}
+ else if(!E.s)h='<h3 class="stp">Qual serviço?</h3>'+SERV.map(s=>`<button class="opt" data-serv="${s.id}"><span><b>${s.n}</b><span class="mut">${falta(s.d)}</span></span><em>${real(s.p)}</em></button>`).join('');
+ else if(!E.k)h=cal();
+ else if(E.m==null){const d=sv(E.s).d,H=horas(E.k,d),bl=(t,x)=>x.length?`<b>${t}</b><div class="hrs">${x.map(o=>o.l?`<button data-hora="${o.m}">${hm(o.m)}</button>`:`<button class="oc${cheio===o.m?' sel':''}" data-cheio="${o.m}">${hm(o.m)}<small>Ocupado</small></button>`).join('')}</div>`:'';let g='';
+  if(cheio!=null||!H.some(o=>o.l)){const x=sugere(E.k,cheio??ABRE,d);g=`<div class="sug" role="status"><b>${cheio!=null?'Às '+hm(cheio)+' ninguém está livre.':'Esse dia lotou.'}</b>${x.l.length?` Que tal ${x.k===E.k?'um destes':ext(x.k)}?<div class="hrs">${x.l.map(o=>`<button data-sug="${x.k}|${o.m}">${hm(o.m)}</button>`).join('')}</div>`:' Tente outro dia.'}</div>`}
+  h='<h3 class="stp">Que horas?</h3>'+g+bl('Manhã',H.filter(o=>o.m<720))+bl('Tarde',H.filter(o=>o.m>=720))}
+ else if(!E.b){const d=sv(E.s).d,q=quem(E.k,E.m,d);h=`<h3 class="stp">Quem está livre às ${hm(E.m)}</h3>`+q.map(b=>`<button class="opt" data-barb="${b.id}"><img src="${b.f}.jpg" alt=""><span><b>${b.n}</b><span class="mut">${b.e}</span></span><em style="color:var(--ok)">Livre</em></button>`).join('')+BARB.filter(b=>!q.includes(b)).map(b=>{const fg=b.folga.includes(dt(E.k).getDay()),l=livres(b.id,E.k,d).sort((x,y)=>Math.abs(x-E.m)-Math.abs(y-E.m)).slice(0,3).sort((x,y)=>x-y);return`<div class="opt no"><div><img src="${b.f}.jpg" alt=""><span><b>${b.n}</b><span class="mut">${fg?'De folga neste dia':'Ocupado às '+hm(E.m)+(l.length?'. Livre às:':' e sem outro horário no dia')}</span></span></div>${l.length?`<div class="hrs">${l.map(m=>`<button data-alt="${b.id}|${m}">${hm(m)}</button>`).join('')}</div>`:''}</div>`}).join('')}
+ else h=`<h3 class="stp">Seus dados</h3><form id="fm" novalidate><label>Nome<input id="nome" autocomplete="name" value="${esc(rasc.nome)}"></label><label>WhatsApp com DDD<input id="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(71) 90000-0000" value="${esc(rasc.fone)}"></label><p class="err" id="er" role="alert"></p><button class="btn" style="width:100%">Confirmar horário</button></form>`;
+ $('passo').innerHTML=h;guarda();if(foco){$('agendar').scrollIntoView();$('passo').focus({preventScroll:true})}}
+function cal(){const[a,m]=mes,p=new Date(a,m,1),n=new Date(a,m+1,0).getDate(),hj=key(new Date()),at=new Date(),dif=(a-at.getFullYear())*12+m-at.getMonth();let c='';
+ for(let i=0;i<p.getDay();i++)c+='<span></span>';
+ for(let d=1;d<=n;d++){const k=key(new Date(a,m,d)),fg=fechado(k),ps=k<hj,l=!ps&&!fg&&horas(k,sv(E.s).d).filter(h=>h.l).length;c+=`<button class="dia${fg?' folga':''}${k===hj?' hoje':''}${!ps&&!fg&&!l?' chk':''}" ${ps||fg?'disabled':''} data-dia="${k}" aria-label="${d}${ps?', já passou':fg?', fechado':l?', '+l+' horários livres':', lotado'}">${d}</button>`}
+ return `<h3 class="stp">Que dia?</h3><div class="mes"><button data-mes="-1" ${dif<=0?'disabled':''} aria-label="Mês anterior">‹</button><b>${p.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><button data-mes="1" ${dif>=2?'disabled':''} aria-label="Próximo mês">›</button></div><div class="cal">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<span>${x}</span>`).join('')}${c}</div><p class="mut" style="margin-top:14px">Brancos têm horário livre. Só com contorno, lotados. Riscados, fechados.</p>`}
+function abre(h){$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+function meus(){if(!mem.eu)return abre(`<form class="cx" id="cad" novalidate><h3>Minha conta</h3><p class="mut">Seu cadastro guarda seus horários${mem.cfg.on?' e seu cartão fidelidade':''}.</p><label>Nome<input id="cn" autocomplete="name"></label><label>WhatsApp com DDD<input id="cf" type="tel" autocomplete="tel" placeholder="(71) 90000-0000"></label><p class="err" id="ce" role="alert"></p><div class="acts"><button class="btn">Entrar</button><button type="button" class="btn o" data-fecha>Fechar</button></div></form>`);
+ const hj=key(new Date()),l=mem.ag.filter(a=>!a.bl&&a.fone===mem.eu.fone&&a.k>=hj&&!mem.st[a.id]).sort((a,b)=>(a.k+z(a.m)).localeCompare(b.k+z(b.m))),c=clientes()[mem.eu.fone];
+ abre(`<div class="cx"><h3>${esc(mem.eu.nome)}</h3><p class="mut">${esc(mem.eu.fone)}</p>${mem.cfg.on&&c?cartao(c.t):''}<h3 style="margin-top:22px">Próximos horários</h3>${l.length?l.map(a=>`<p><b>${sv(a.s).n}</b> com ${br(a.b).n}<br>${ext(a.k)}, às ${hm(a.m)}<br><button data-canc="${a.id}" style="min-height:44px;text-decoration:underline;color:#ff8a5c">Cancelar este horário</button></p>`).join(''):'<p class="mut">Nenhum horário marcado.</p>'}<div class="acts"><button class="btn o" data-fecha>Fechar</button><button class="btn o" data-troca>Sair da conta</button></div></div>`)}
+const zap=t=>t.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,''),okz=f=>f.length===10||f.length===11;
+
+/* ===== painel do barbeiro ===== */
+let A={ab:'ag',per:1,dia:0,on:false,b:'',tv:false,sim:null},t0=Date.now();
+const aberto=()=>{const n=new Date(),w=n.getDay(),m=n.getHours()*60+n.getMinutes();return w>1&&m>=ABRE&&m<FECHA(w)};
+function agora(){if(!A.sim){const n=new Date();return{k:key(n),m:n.getHours()*60+n.getMinutes()}}const d=new Date();while(d.getDay()<2)d.setDate(d.getDate()+1);return{k:key(d),m:Math.min(850+((Date.now()-t0)/6e4|0),1439)}}
+const wa=(a,t)=>'https://wa.me/'+(a.fone&&!/^719000000\d\d$/.test(a.fone)?'55'+a.fone:'')+'?text='+encodeURIComponent(t);
+const stt=(a,h,m)=>mem.st[a.id]||(a.ex&&(a.k<h||(a.k===h&&a.m+du(a)<=m))?((a.m/30+dt(a.k).getDate()*3)%13===0?'faltou':'fim'):'');
+const vale=a=>mem.gr[a.id]?0:(a.p??sv(a.s).p);
+function caixa(){const h=agora(),N=A.per,D=[];for(let i=N-1;i>=0;i--){const x=dt(h.k);x.setDate(x.getDate()-i);D.push(key(x))}
+ let ent=0,prev=0,at=0,fa=0,gr=0;const S={},B={};D.forEach(k=>agenda(k).forEach(a=>{if(a.bl||(A.b&&a.b!==A.b))return;const t=stt(a,h.k,h.m),v=vale(a);if(t==='fim'){at++;ent+=v;if(mem.gr[a.id])gr++;const q=S[a.s]||(S[a.s]=[0,0]);q[0]++;q[1]+=v;const w=B[a.b]||(B[a.b]=[0,0]);w[0]++;w[1]+=v}else if(t==='faltou')fa++;else if(k===h.k)prev+=v}));
+ const mv=mem.cx.filter(x=>D.includes(x.k)),ev=mv.filter(x=>x.v>0).reduce((q,x)=>q+x.v,0),sa=mv.filter(x=>x.v<0).reduce((q,x)=>q-x.v,0),bar=(o,nm)=>{const l=Object.entries(o).sort((a,b)=>b[1][0]-a[1][0]),mx=l[0]?.[1][0];return l.map(([i,[n,v]])=>`<div class="bar"><div><b>${nm(i)}</b><span>${n} ${n===1?'cliente':'clientes'}, ${real(v)}</span></div><u style="width:${n/mx*100}%"></u></div>`).join('')||'<p class="mut">Ninguém atendido ainda.</p>'};
+ return`<div class="tls">${[[1,'Hoje'],[7,'7 dias'],[30,'30 dias']].map(([n,t])=>`<button data-per="${n}" aria-pressed="${N===n}">${t}</button>`).join('')}</div><div class="tls"><button data-fb="" aria-pressed="${!A.b}">Todos</button>${BARB.map(b=>`<button data-fb="${b.id}" aria-pressed="${A.b===b.id}">${b.n}</button>`).join('')}</div>
+ <div class="nums"><div><b>${real(ent)}</b><span>Atendimentos</span></div>${A.b?'':`<div><b>${real(ev)}</b><span>Outras entradas</span></div><div><b>${real(sa)}</b><span>Saídas</span></div><div><b>${real(ent+ev-sa)}</b><span>Saldo</span></div>`}<div><b>${at}</b><span>Atendidos</span></div><div><b>${fa}</b><span>Faltas</span></div><div><b>${real(at?Math.round(ent/at):0)}</b><span>Média por cliente</span></div>${N===1?`<div><b>${real(prev)}</b><span>Ainda previsto hoje</span></div>`:''}${gr?`<div><b>${gr}</b><span>Cortes grátis</span></div>`:''}</div>
+ <div class="cx2"><div class="bx"><h3>Por serviço</h3>${bar(S,i=>sv(i).n)}</div><div><div class="bx"><h3>Por barbeiro</h3>${bar(B,i=>br(i).n)}</div>${A.b?'':`<div class="bx" style="margin-top:14px"><h3>Entradas e saídas</h3><p class="mut" style="margin-bottom:12px">Venda de produto, aluguel, material.</p>${mv.map(x=>`<div class="mov"><span>${esc(x.t)}</span><span>${real(x.v)} <button data-rmx="${x.id}">Apagar</button></span></div>`).join('')}<button class="btn" data-lanca style="margin-top:12px">Lançar valor</button></div>`}</div></div>`}
+function telaCli(){const l=Object.values(clientes()).sort((a,b)=>b.t-a.t),M=mem.cfg.meta;return`<div class="tls"><button class="ocp" data-ncli>+ Novo cliente</button></div>${l.map(c=>{const g=mem.cfg.on&&c.t>=M;return`<div class="cli${g?' pr':''}"><div><b>${esc(c.nome)}</b><div class="mut">${esc(c.fone)}${c.ex?', exemplo':''}</div><span>${mem.cfg.on?(g?`<b>Ganhou ${esc(mem.cfg.pre)}</b>`:`${c.t} de ${M} selos`):''}</span></div><div class="tls">${mem.cfg.on?`${g?`<button class="ocp" data-usa="${c.fone}">Usar prêmio</button>`:''}<button data-selo="-1|${c.fone}" aria-label="Tirar um selo de ${esc(c.nome)}">−1</button><button data-selo="1|${c.fone}" aria-label="Dar um selo a ${esc(c.nome)}">+1</button>`:''}<button data-ncli="${c.fone}">Editar</button></div></div>`}).join('')}`}
+const telaAj=()=>`<form id="aj" novalidate class="cx2"><div class="bx"><h3>Cartão fidelidade</h3><label style="display:flex;gap:12px;align-items:center"><input id="fo" type="checkbox" ${mem.cfg.on?'checked':''} style="width:24px;min-height:24px;margin:0;accent-color:var(--red)">Usar cartão fidelidade</label><label>Quantos atendimentos para ganhar<input id="fm2" type="number" min="2" max="30" value="${mem.cfg.meta}"></label><label>O que o cliente ganha<input id="fp" value="${esc(mem.cfg.pre)}"></label></div><div class="bx"><h3>Valores (R$)</h3>${SERV.map(x=>`<label class="pz">${x.n}<input data-pr="${x.id}" inputmode="decimal" value="${String(x.p).replace('.',',')}"></label>`).join('')}</div><div><p class="err" id="ae" role="status"></p><button class="btn">Salvar ajustes</button></div></form>`;
+function formCli(f){const c=f&&clientes()[f];abre(`<form class="cx" id="fc" data-f="${f||''}" novalidate><h3>${c?'Editar cliente':'Novo cliente'}</h3><label style="margin-top:14px">Nome<input id="kn" value="${c?esc(c.nome):''}"></label><label>WhatsApp com DDD<input id="kf" type="tel" value="${c?c.fone:''}" ${c?'readonly':''}></label>${mem.cfg.on?`<label>Selos no cartão<input id="kt" type="number" min="0" value="${c?c.t:0}"></label>`:''}<p class="err" id="ke" role="alert"></p><div class="acts"><button class="btn">Salvar</button><button type="button" class="btn o" data-fecha>Fechar</button></div></form>`)}
+function painel(){const M=$('adm');
+ if(!A.on){if(!$('pf'))M.innerHTML=`<div class="in" style="max-width:420px;padding-top:40px"><h2>Área do barbeiro</h2><p class="mut" style="margin:12px 0 22px">Na demonstração, o PIN é ${PIN}.</p><form id="pf" novalidate><label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label><p class="err" id="pe" role="alert"></p><button class="btn" style="width:100%">Entrar</button></form><p style="margin-top:20px"><a href="#inicio">Voltar ao site</a></p></div>`;return}
+ if(A.sim==null)A.sim=!aberto();
+ const n0=agora(),vd=dt(n0.k);vd.setDate(vd.getDate()+(A.tv?0:A.dia));const n={k:key(vd),m:A.dia&&!A.tv?(A.dia<0?1440:-1):n0.m},fut=n.m<0,L=agenda(n.k).filter(a=>!A.b||a.b===A.b).map(a=>{let s=a.bl?'':stt(a,n0.k,n0.m);return{...a,st:s,at:!a.bl&&!s&&a.m<n.m?n.m-a.m:0}}),P=n.m!==n0.m?null:L.find(a=>!a.bl&&!a.st&&a.m>=n.m),nt=A.tv?L.filter(a=>a.st!=='fim'&&a.st!=='faltou'&&!(a.bl&&a.m+du(a)<=n.m)).slice(0,4):[...L].sort((a,b)=>/fim|faltou/.test(a.st)-/fim|faltou/.test(b.st)||a.m-b.m);
+ const topo=`<div class="in"><div class="ab"><div><span class="logo">${esc(NOME)}</span><div class="mut">${ext(n.k)}</div></div><span class="rel">${hm(n0.m)}</span></div><nav class="abas notv">${[['ag','Agenda'],['cx','Caixa'],['cl','Clientes'],['aj','Ajustes']].map(([i,t])=>`<button data-ab="${i}" aria-pressed="${A.ab===i}">${t}</button>`).join('')}<button data-sai>Sair</button></nav>`,C=L.filter(a=>!a.bl),qt=f=>C.filter(f).length;
+ if(A.ab!=='ag'&&!A.tv){M.innerHTML=topo+(A.ab==='aj'?'':'<p class="sim">Demonstração: os números misturam clientes de exemplo com o que você marcar aqui.</p>')+(A.ab==='cx'?caixa():A.ab==='cl'?telaCli():telaAj())+'</div>';return}
+ M.innerHTML=topo+`
+ <div class="tls notv"><button data-dd="-1" aria-label="Dia anterior">‹</button><button data-dd="0" aria-pressed="${!A.dia}">${A.sim?"Dia simulado":"Hoje"}</button><button data-dd="1">Próximo dia ›</button><button class="ocp" data-ocupar>+ Ocupar horário</button></div>
+ <div class="tls"><button data-tv aria-pressed="${A.tv}">${A.tv?'Sair do modo TV':'Modo TV'}</button><button class="notv" data-fb="" aria-pressed="${!A.b}">Todos</button>${BARB.map(b=>`<button class="notv" data-fb="${b.id}" aria-pressed="${A.b===b.id}">${b.n}</button>`).join('')}<button class="notv" data-sim>${A.sim?'Usar hora real':'Simular expediente'}</button></div>
+ <div class="nums"><div><b>${qt(a=>a.st==='fim')}</b><span>Atendidos</span></div><div><b>${qt(a=>!a.st||a.st==='chegou')}</b><span>Ainda por atender</span></div><div><b>${qt(a=>a.at)}</b><span>Atrasados</span></div><div><b>${qt(a=>a.st==='faltou')}</b><span>Faltas</span></div></div>
+ ${A.sim?'<p class="sim notv">Demonstração: simulando um dia de trabalho às 14h10, com clientes de exemplo.</p>':''}
+ <div class="duo">${n.m!==n0.m?"":`<div class="prox">${P?`<b>Próximo cliente ${P.m===n.m?'agora':'daqui a '+falta(P.m-n.m)}</b><div class="q">${esc(P.nome)}</div>${hm(P.m)}, ${sv(P.s).n} com ${br(P.b).n}<br><a class="btn notv" target="_blank" rel="noopener" href="${wa(P,`Oi, ${P.nome}! Passando para lembrar do seu horário na ${NOME} hoje às ${hm(P.m)}, com ${br(P.b).n}. Até já!`)}">Mandar lembrete</a>`:'<b>Nenhum cliente daqui para frente hoje.</b>'}</div>`}
+ <div>${nt.map(a=>a.bl?`<div class="lin bl"><span class="h">${hm(a.m)}</span><div><b>${esc(a.nome||'Ocupado')}</b><div class="mut">${br(a.b).n}, até ${hm(a.m+a.d)}</div><span class="s">${a.nome?'Marcado por fora':'Bloqueado'}</span></div><div class="ac notv"><button data-lib="${a.id}">Liberar horário</button></div></div>`:`<div class="lin ${a.at?'at':a.st==='chegou'?'ch':a.st?'fim':''}"><span class="h">${hm(a.m)}</span><div><b>${esc(a.nome)}</b><div class="mut">${sv(a.s).n} com ${br(a.b).n}</div><span class="s">${a.at?'Atrasado '+falta(a.at):a.st==='chegou'?'Na cadeira':a.st==='fim'?'Atendido':a.st==='faltou'?'Faltou':fut?'Marcado':'Daqui a '+falta(a.m-n.m)}</span></div>${a.st==='fim'||a.st==='faltou'?'':`<div class="ac notv">${a.at?`<a class="z" target="_blank" rel="noopener" href="${wa(a,`Oi, ${a.nome}! Seu horário na ${NOME} era às ${hm(a.m)} e a cadeira está te esperando. Você está a caminho?`)}">Avisar no WhatsApp</a>`:''}${a.st==='chegou'?`<button data-st="fim" data-id="${a.id}">Concluir</button>`:fut?'':`<button data-st="chegou" data-id="${a.id}">Chegou</button><button data-st="faltou" data-id="${a.id}">Faltou</button>`}</div>`}</div>`).join('')||'<p class="mut">Nenhum horário marcado neste dia.</p>'}</div></div></div>`}
+function ocupar(){const x=dt(agora().k);x.setDate(x.getDate()+A.dia);const o=(a,b,s)=>{let h='';for(let m=a;m<=b;m+=30)h+=`<option value="${m}" ${m===s?'selected':''}>${hm(m)}</option>`;return h},i=Math.min(Math.max(Math.ceil(agora().m/30)*30,ABRE),1080);
+ abre(`<form class="cx" id="oc" novalidate><h3>Ocupar horário</h3><p class="mut">Use para cliente que marcou no seu WhatsApp, almoço ou folga. O horário sai do site na mesma hora.</p><label>Barbeiro<select id="ob">${BARB.map(b=>`<option value="${b.id}" ${A.b===b.id?'selected':''}>${b.n}</option>`).join('')}</select></label><label>Dia<input id="od" type="date" value="${key(x)}" min="${key(new Date())}"></label><div class="g2"><label>Das<select id="oi">${o(ABRE,1110,i)}</select></label><label>Até<select id="of">${o(ABRE+30,1140,i+30)}</select></label></div><label>Serviço<select id="os"><option value="">Nenhum, só bloquear</option>${SERV.map(x=>`<option value="${x.id}">${x.n}, ${real(x.p)}</option>`).join('')}</select></label><label>Nome do cliente (opcional)<input id="on" autocomplete="off"></label><label>WhatsApp do cliente (opcional)<input id="oz" type="tel" autocomplete="off"></label><p class="err" id="oe" role="alert"></p><div class="acts"><button class="btn">Ocupar</button><button type="button" class="btn o" data-fecha>Fechar</button></div></form>`)}
+function rota(){const p=location.hash==='#painel';$('site').hidden=p;$('adm').hidden=!p;if(!p){A.tv=false;document.body.classList.remove('tv')}else{painel();scrollTo(0,0)}}
+addEventListener('hashchange',rota);setInterval(()=>{if(!$('adm').hidden&&A.on&&(A.ab==='ag'||A.tv)&&!/INPUT|SELECT/.test(document.activeElement.tagName))painel();},15000);
+
+/* ===== eventos ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('dlg'))return $('dlg').close();if(!b)return;const d=b.dataset;
+ if(b.id==='meus'||'conta' in d)meus();
+ else if('troca' in d){mem.eu=null;rasc={nome:'',fone:''};salva();vitrine();passo();meus()}
+ else if(d.ab){A.ab=d.ab;painel()}else if(d.per){A.per=+d.per;painel()}
+ else if('lanca' in d)abre(`<form class="cx" id="lc" novalidate><h3>Lançar valor</h3><label style="margin-top:14px">Tipo<select id="lt"><option value="1">Entrada</option><option value="-1">Saída</option></select></label><label>Descrição<input id="ld" placeholder="Pomada, aluguel, lâminas"></label><label>Valor (R$)<input id="lv" inputmode="decimal"></label><p class="err" id="le" role="alert"></p><div class="acts"><button class="btn">Lançar</button><button type="button" class="btn o" data-fecha>Fechar</button></div></form>`);
+ else if(d.rmx){mem.cx=mem.cx.filter(x=>x.id!==d.rmx);salva();painel()}
+ else if('ncli' in d)formCli(d.ncli);
+ else if(d.selo){const[n,f]=d.selo.split('|'),c=clientes()[f];if(c.t+ +n>=0)mexe(f,{nome:c.nome,adj:(mem.cl[f]?.adj||0)+ +n});salva();vitrine();painel()}
+ else if(d.usa){const f=d.usa;mexe(f,{nome:clientes()[f].nome,adj:(mem.cl[f]?.adj||0)-mem.cfg.meta});salva();vitrine();painel()}
+ else if(d.gratis){const[id,f]=d.gratis.split('|');mem.gr[id]=1;mem.st[id]='fim';mexe(f,{nome:clientes()[f].nome,adj:(mem.cl[f]?.adj||0)-mem.cfg.meta});salva();$('dlg').close();vitrine();painel()}
+ else if(d.ver){const s=sv(d.ver);abre(`<img class="ft" src="${s.f}.jpg" alt="${s.n}"><div class="cx"><h3>${s.n}, ${real(s.p)}</h3><p>${s.t} Leva cerca de ${falta(s.d)}.</p><div class="acts"><button class="btn" data-serv="${s.id}">Agendar este</button><button class="btn o" data-fecha>Fechar</button></div></div>`)}
+ else if('fecha' in d)$('dlg').close();
+ else if(d.canc){mem.st[d.canc]='cancelado';salva();meus();passo()}
+ else if(d.serv){$('dlg').close();cheio=null;E={s:d.serv,b:null,k:null,m:null,ok:null};passo(1)}
+ else if(d.barb){E.b=d.barb;passo(1)}
+ else if(d.cheio){cheio=+d.cheio;passo(1)}
+ else if(d.sug){const[k,m]=d.sug.split('|');E.k=k;E.m=+m;E.b=cheio=null;passo(1)}
+ else if(d.alt){const[b2,m]=d.alt.split('|');E.b=b2;E.m=+m;passo(1)}
+ else if(d.mes){const x=new Date(mes[0],mes[1]+ +d.mes,1);mes=[x.getFullYear(),x.getMonth()];passo()}
+ else if(d.dia){E.k=d.dia;E.m=E.b=cheio=null;passo(1)}
+ else if(d.hora){E.m=+d.hora;E.b=cheio=null;passo(1)}
+ else if(d.volta){const o=['s','k','m','b'];o.slice(o.indexOf(d.volta)).forEach(c=>E[c]=null);cheio=null;passo(1)}
+ else if('novo' in d){E={s:null,b:null,k:null,m:null,ok:null};passo(1)}
+ else if('tv' in d){A.tv=!A.tv;document.body.classList.toggle('tv',A.tv);b.blur();painel();try{(A.tv?document.documentElement.requestFullscreen?.():document.fullscreenElement&&document.exitFullscreen())?.catch(()=>{})}catch(x){}}
+ else if('fb' in d){A.b=d.fb;painel()}else if('sim' in d){A.sim=!A.sim;t0=Date.now();painel()}else if('ocupar' in d)ocupar();else if(d.dd){A.dia=d.dd==='0'?0:Math.max(-30,A.dia+ +d.dd);painel()}else if(d.lib){mem.ag=mem.ag.filter(a=>a.id!==d.lib);salva();passo();painel()}else if('sai' in d){A.on=false;painel()}
+ else if(d.st==='fim'&&!('ok' in d)&&mem.cfg.on&&(()=>{const a=agenda(d.id[0]==='x'?d.id.slice(1,11):mem.ag.find(x=>x.id===d.id).k).find(x=>x.id===d.id),c=a.fone&&clientes()[a.fone];if(!c||c.t<mem.cfg.meta)return false;abre(`<div class="cx"><h3>${esc(a.nome)} tem prêmio</h3><p>Completou o cartão e ganhou ${esc(mem.cfg.pre)}. Usar agora?</p><div class="acts"><button class="btn" data-gratis="${a.id}|${a.fone}">Usar prêmio, R$ 0</button><button class="btn o" data-st="fim" data-ok data-id="${a.id}">Cobrar ${real(vale(a))}</button></div></div>`);return true})()){}
+ else if(d.st){if($('dlg').open)$('dlg').close();mem.st[d.id]=d.st;salva();painel()}});
+document.addEventListener('input',e=>{if(e.target.id in rasc){rasc[e.target.id]=e.target.value;guarda()}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='pf'){if($('pin').value===PIN){A.on=true;painel()}else $('pe').textContent='PIN incorreto. Tente de novo.';return}
+ const id=e.target.id,num=t=>{t=t.trim().replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return t===''||isNaN(t)?NaN:+t};
+ if(id==='cad'){const n=$('cn').value.trim(),f=zap($('cf').value);if(n.length<2)return $('ce').textContent='Escreva seu nome.';if(!okz(f))return $('ce').textContent='Confira o WhatsApp: DDD e número.';mem.eu={nome:n,fone:f};if(mem.cl[f])delete mem.cl[f].del;rasc={...mem.eu};salva();vitrine();passo();return meus()}
+ if(id==='lc'){const v=num($('lv').value),t=$('ld').value.trim();if(!t)return $('le').textContent='Escreva a descrição.';if(!(v>0))return $('le').textContent='Escreva um valor, como 25,00.';mem.cx.push({id:'m'+Date.now(),k:agora().k,t,v:v* +$('lt').value});salva();$('dlg').close();return painel()}
+ if(id==='fc'){const old=e.target.dataset.f,n=$('kn').value.trim(),f=old||zap($('kf').value),c=clientes()[f];if(n.length<2)return $('ke').textContent='Escreva o nome.';if(!okz(f))return $('ke').textContent='Confira o WhatsApp: DDD e número.';if(!old&&c)return $('ke').textContent='Esse WhatsApp já é de '+c.nome+'.';const alvo=$('kt')?Math.max(0,Math.round(+$('kt').value||0)):(c?c.t:0);mexe(f,{nome:n,adj:(mem.cl[f]?.adj||0)+alvo-(c?c.t:0)});if(mem.eu?.fone===f)mem.eu.nome=n;salva();$('dlg').close();vitrine();return painel()}
+ if(id==='aj'){const m=Math.round(+$('fm2').value),pre=$('fp').value.trim(),P={};for(const i of document.querySelectorAll('[data-pr]')){const v=num(i.value);if(!(v>=0)){$('ae').textContent='Confira o valor de '+sv(i.dataset.pr).n+'.';return i.focus()}P[i.dataset.pr]=v}if(!(m>=2&&m<=30))return $('ae').textContent='O cartão precisa ter de 2 a 30 selos.';if(!pre)return $('ae').textContent='Escreva o que o cliente ganha.';mem.cfg={on:$('fo').checked,meta:m,pre};mem.pr=P;SERV.forEach(x=>x.p=P[x.id]);salva();vitrine();passo();$('ae').textContent='Ajustes salvos.';return}
+ if(e.target.id==='oc'){const k=$('od').value,b=$('ob').value,m=+$('oi').value,f=+$('of').value,er=t=>$('oe').textContent=t;if(!k)return er('Escolha o dia.');if(f<=m)return er('O fim precisa ser depois do início.');const c=agenda(k).find(a=>a.b===b&&mem.st[a.id]!=='faltou'&&m<a.m+du(a)&&a.m<f);if(c)return er(`${br(b).n} já tem ${c.nome||'um bloqueio'} às ${hm(c.m)} nesse dia.`);
+  const S=$('os').value,fz=zap($('oz').value);if(fz&&!okz(fz))return er('Confira o WhatsApp: DDD e número.');mem.ag.push({id:'o'+Date.now(),k,b,m,d:f-m,nome:$('on').value.trim()||(S?'Cliente':''),fone:S?fz:'',...(S?{s:S,p:sv(S).p}:{bl:1})});salva();$('dlg').close();A.dia=Math.max(0,Math.round((dt(k)-dt(agora().k))/864e5));passo();painel();return}
+ const n=$('nome').value.trim(),f=zap($('fone').value);
+ if(n.length<2){$('er').textContent='Escreva seu nome.';return $('nome').focus()}if(f.length<10||f.length>11){$('er').textContent='Confira o WhatsApp: DDD e número.';return $('fone').focus()}
+ if(!livres(E.b,E.k,sv(E.s).d).includes(E.m)){E.b=null;if(!quem(E.k,E.m,sv(E.s).d).length){cheio=E.m;E.m=null}return passo(1)}
+ const a={id:'a'+Date.now(),k:E.k,b:E.b,m:E.m,s:E.s,p:sv(E.s).p,nome:n,fone:f};mem.ag.push(a);mem.eu={nome:n,fone:f};salva();rasc={nome:n,fone:f};vitrine();E.ok=a;passo(1)});
+const guarda=()=>{try{window.claude?.hot?.snapshot(()=>({E,mes,rasc}))}catch(e){}};
+const ini=d=>{if(d?.E){E=d.E;mes=d.mes;rasc=d.rasc}passo();rota()};
+window.claude?.hot?.ready?window.claude.hot.ready(ini):ini(window.claude?.hot?.data);
+</script>
+</body>
+</html>
